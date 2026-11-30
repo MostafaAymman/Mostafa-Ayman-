@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostafa Ayman Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a performance marketer's results, read by recruiters and clients
+   IDEA an ads-manager performance report: every case is a campaign row you can open
+   PICTURE year-over-year comparison bars (2025 vs 2026), switchable between two cases
+   COLOUR white ground, black ink, concrete planes, safety yellow for "this year"
+   TYPE Hanken Grotesk throughout, weight contrast
+   LAYOUT laptop: title band, then YoY panel full width; phone: stacked, bars full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#5b5b57,#a9a9a3);--plane:light-dark(#ececea,#252523);--plane2:light-dark(#d8d8d4,#33332f);--line:light-dark(#d8d8d4,#3a3a36);--hi:#ffe600;--hiInk:#111;--good:light-dark(#0a7a3a,#5fd38d);--bad:light-dark(#b42318,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0}
+.soft{color:var(--soft)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:6px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.cta{background:var(--ink);color:var(--bg);padding:8px 16px !important;border-radius:999px;font-weight:600}
+.cta:hover{text-decoration:none !important;opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lead{font-size:18px;max-width:58ch;margin-top:16px}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tot div{background:var(--bg);padding:14px 16px}
+.tot b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.tot span{font-size:14px;color:var(--soft)}
+.yoy{background:var(--plane);margin-top:32px}
+.yoyhead{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end;margin-bottom:24px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button,.chip{font:inherit;font-weight:600;border:0;background:transparent;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,.row:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.bars{display:grid;gap:18px}
+.m{display:grid;grid-template-columns:10em minmax(0,1fr) 7.5em;gap:6px 18px;align-items:center}
+.m .lab{font-weight:700}
+.m .lab small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.m .tr{display:grid;gap:6px}
+.bar{height:26px;display:flex;align-items:center;gap:10px}
+.bar i{display:block;height:100%;border-radius:2px;transition:width .9s cubic-bezier(.2,.8,.2,1);width:0}
+.bar.a i{background:var(--plane2)}
+.bar.b i{background:var(--hi)}
+.bar em{font-style:normal;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chg{font-size:clamp(22px,2.6vw,28px);font-weight:800;text-align:right;white-space:nowrap;letter-spacing:-.02em}
+.chg.up{color:var(--good)}
+.chg small{display:block;font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.story ul,.det ul{margin:8px 0 0;padding-left:20px}
+.story li,.det li{margin:4px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
+.chip{border:1px solid var(--line);background:var(--bg);padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:13px;padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{cursor:pointer;scroll-margin-top:80px}
+.row:hover td{background:var(--plane)}
+.row[aria-expanded=true] td{background:var(--plane);border-bottom-color:transparent}
+.row td:first-child b{display:block}
+.tag{display:inline-block;font-size:13px;background:var(--plane2);padding:2px 8px;border-radius:4px;margin:4px 4px 0 0;white-space:nowrap}
+.open{font-weight:700;white-space:nowrap}
+.det td{background:var(--plane);padding:8px 12px 28px}
+.detg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.kpis div{background:var(--bg);padding:12px 14px;flex:1 1 9.5em}
+.kpis b{display:block;font-size:24px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.kpis span{font-size:13px;color:var(--soft)}
+.det h4{margin:16px 0 0;font-size:14px;font-weight:700}
+.shots .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.shot{position:relative;border:1px solid var(--line);background:#fff;border-radius:4px;overflow:hidden}
+.shot img{width:100%;cursor:zoom-in}
+.hs{position:absolute;transform:translate(-50%,-135%);width:26px;height:26px;border-radius:50%;background:var(--hi);color:var(--hiInk);border:2px solid #111;font:700 13px/1 "Hanken Grotesk",sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,230,0,.7)}50%{box-shadow:0 0 0 8px rgba(255,230,0,0)}}
+.notes{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.notes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;padding:4px 6px;border-radius:4px}
+.notes li.on{background:color-mix(in srgb,var(--hi) 35%,transparent)}
+.notes li b{width:22px;height:22px;border-radius:50%;background:var(--hi);color:var(--hiInk);display:grid;place-items:center;font-size:12px;border:1.5px solid #111}
+.cap{font-size:13px;color:var(--soft);margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:24px;margin-top:24px}
+.how div{border-top:3px solid var(--ink);padding-top:12px}
+.how b{display:block;font-size:18px;margin-bottom:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-weight:500}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+footer a{font-weight:600}
+.contact{display:grid;gap:8px;font-size:17px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:16px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-height:92vh;width:auto;border-radius:4px;background:#fff}
+@media(max-width:900px){.hero,.story,.detg,footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.m{grid-template-columns:minmax(0,1fr) auto}.m .tr{grid-column:1/-1;grid-row:2}.chg{grid-row:1;grid-column:2}nav .wrap a:not(.cta){display:none}table{font-size:14px}th,td{padding:10px 6px}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}.hs{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Mostafa Ayman</b><a href="#yoy">2025 vs 2026</a><a href="#cases">Case studies</a><a href="#approach">Approach</a><a class="cta" href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="soft" style="font-weight:600;margin-bottom:12px">Senior Growth &amp; Performance Marketing Specialist · Egypt &amp; GCC</p>
+    <h1>Growing revenue year over year without giving up profit</h1>
+    <p class="lead">I'm Mostafa, a performance marketer with 4 years of experience on Meta, Google, TikTok and Snapchat. Below are real results from accounts I run. Every number comes from an Ads Manager or Google Ads screenshot you can open and inspect.</p>
+  </div>
+  <div class="tot" id="tot"></div>
+</div></header>
+
+<section class="band yoy" id="yoy"><div class="wrap">
+  <div class="yoyhead">
+    <div><h2 id="yt">Same brand, one year later</h2><p class="soft" id="ys" style="margin-top:8px"></p></div>
+    <div class="seg" role="group" aria-label="Choose comparison" id="yseg"></div>
+  </div>
+  <div class="legend" style="margin-bottom:16px"><span><i style="background:var(--plane2)"></i><span id="la">2025</span></span><span><i style="background:var(--hi)"></i><span id="lbb">2026</span></span></div>
+  <div class="bars" id="bars"></div>
+  <div class="story" id="ystory"></div>
+</div></section>
+
+<section class="band" id="cases"><div class="wrap">
+  <h2>Case studies</h2>
+  <p class="soft" style="margin-top:8px;max-width:70ch">Each row is one account. Open a row to see the problem, what I changed and the proof. Yellow dots on a screenshot explain the numbers that matter.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter case studies"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Case</th><th class="hide-s">Channel</th><th class="n">Revenue</th><th class="n">ROAS</th><th class="n hide-s">Cost / result</th><th></th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table></div>
+  <p class="cap">All amounts in EGP. Client names withheld. Revenue = purchase conversion value reported by the ad platform.</p>
+</div></section>
+
+<section class="band" id="approach" style="background:var(--plane)"><div class="wrap">
+  <h2>How I grow an account</h2>
+  <div class="how">
+    <div><b>Read the numbers first</b>Ads data, GA4, website behaviour and sales data together, to find where the funnel leaks before spending more.</div>
+    <div><b>Pick the right products</b>Product analysis decides which items carry the ads, which go into bundles, and which wait. Stock levels are tracked so ads never push what is about to run out.</div>
+    <div><b>Offers that keep margin</b>Offers are built to lift conversion while the business keeps making money, judged against break-even ROAS.</div>
+    <div><b>Test creatives from many angles</b>Hooks, formats and messages are tested continuously; winners get budget, losers get cut fast.</div>
+  </div>
+  <div class="tools"><span>Meta Ads</span><span>Google Ads</span><span>TikTok Ads</span><span>Snapchat Ads</span><span>GA4</span><span>Google Tag Manager</span><span>Meta Pixel</span><span>Looker Studio</span><span>Shopify</span><span>WordPress</span><span>n8n · Make</span></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's grow your numbers</h2><p style="margin-top:12px;opacity:.8">Open to full-time roles and freelance projects in Egypt and the GCC.</p></div>
+  <div class="contact">
+    <span>mostafaaymanmostafa607@gmail.com</span>
+    <span>+20 115 252 5542</span>
+    <a href="https://www.linkedin.com/in/mostafa-ayman-632a07183">linkedin.com/in/mostafa-ayman-632a07183</a>
+  </div>
+</div></footer>
+
+<div id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+
+<script>
+{
+const fmt=(v,u)=>{if(u==='x')return v.toFixed(2)+'x';if(u==='%')return v.toFixed(1)+'%';if(u==='egp')return v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e4?Math.round(v/1e3)+'K':Math.round(v).toLocaleString('en-US');return Math.round(v).toLocaleString('en-US')};
+
+const YOY=[
+ {id:'scale',btn:'Scaling year',title:'Same brand, one year later',sub:'E-commerce brand · Meta Ads · Feb 1 – Nov 30, 2025 vs the same 10 months of 2026',a:'Feb–Nov 2025',b:'Feb–Nov 2026',
+  m:[['Revenue','EGP',3797890.62,18736042.85,'egp',1],['Purchases','orders',1900,15283,'n',1],['ROAS','return on ad spend',4.27,7.97,'x',1],['Cost per purchase','EGP, lower is better',467.77,153.76,'egp',-1],['Ad spend','EGP',888768.98,2349916.15,'egp',0]],
+  ctx:'In 2025 the brand was new. We were still learning its numbers and products, and improving the website experience. In 2026 we used what we learned to scale.',
+  did:['Found the best product mix from sales and ad data','Improved the user experience on the website','Analysed products to decide what to push and what to hold','Built offers that lift sales while the business stays profitable'],
+  key:'Spend grew 2.6x and ROAS still went up, from 4.27x to 7.97x. Growth came from better products, offers and UX, not from more budget.'},
+ {id:'wf',btn:'White Friday',title:'White Friday, this year vs last',sub:'Clothing brand · Meta Ads · Nov 1–30, 2025 vs Nov 1–30, 2026',a:'Nov 2025',b:'Nov 2026',
+  m:[['Revenue','EGP',495770,1336570,'egp',1],['Purchases','orders',219,492,'n',1],['ROAS','return on ad spend',5.90,14.76,'x',1],['Cost per purchase','EGP, lower is better',383.94,184,'egp',-1],['Ad spend','EGP, approx.',84083,90528,'egp',0]],
+  ctx:'We joined at the start of the White Friday season. The comparison is the brand\'s November last year against our November this year.',
+  did:['Used the data to choose which products to advertise and how to build their offers','Produced creatives from several angles and optimized them every day to hold results','Rotated products by stock: items close to selling out were eased off, items with deep stock got new creatives and budget'],
+  key:'With about the same budget (+8%), revenue grew 2.7x and cost per purchase halved.'}
+];
+const CASES=[
+ {id:'scale',name:'E-commerce brand',sub:'Scaling year over year',ind:'E-commerce',ch:['Meta'],goal:'Sales',rev:18736042.85,roas:7.97,cpr:153.76,yoy:'scale',
+  shots:[{t:'2025',src:'img/yoy-2025.jpg',d:'Feb 1 – Nov 30, 2025',h:[[29,89.6,'888.8K spent in the first 10 months, while we learned the brand.'],[73,89.6,'4.27x ROAS: profitable, with room to improve.'],[88,89.6,'3.8M revenue.']]},
+         {t:'2026',src:'img/yoy-2026.jpg',d:'Feb 1 – Nov 30, 2026',h:[[28,93,'Spend scaled to 2.35M.'],[56,93,'15,283 purchases: 8x last year.'],[75,93,'ROAS rose to 7.97x while spend more than doubled.'],[90,93,'18.7M revenue.']]}]},
+ {id:'wf',name:'Clothing brand',sub:'White Friday, YoY',ind:'Fashion',ch:['Meta'],goal:'Sales',rev:1336570,roas:14.76,cpr:184,yoy:'wf',
+  shots:[{t:'Nov 2025',src:'img/wf-2025.jpg',d:'Nov 1–30, 2025 (before us)',h:[[19,91,'219 purchases last November.'],[40,91,'383.94 per purchase.'],[68,91,'5.90x ROAS.']]},
+         {t:'Nov 2026',src:'img/wf-2026.jpg',d:'Nov 1–30, 2026',h:[[19,89,'492 purchases: 2.25x last year.'],[40,89,'Cost per purchase down to 184.'],[66,89,'14.76x ROAS.'],[85,89,'1.34M revenue in one month.']]}]},
+ {id:'bakery',name:'Bakery & pastry brand',sub:'E-commerce scaling',ind:'Food',ch:['Meta'],goal:'Sales',rev:4225454.30,roas:16.08,cpr:27.77,period:'May 1 – Aug 31, 2024 (4 months)',
+  k:[[4225454.30,'egp','Revenue'],[16.08,'x','ROAS'],[27.77,'egp','Cost per purchase'],[9465,'n','Purchases'],[262834.09,'egp','Ad spend']],
+  obj:'Scale revenue while keeping strong profitability across a large product catalog.',ch2:['Too many products, so performance was diluted','No clear focus on top-selling SKUs','Inconsistent creative performance'],
+  st:['Focused budget on top-performing products','Relaunched campaigns around proven winning offers','Set up a creative testing system with continuous A/B tests','Shifted budget fast toward winning ad sets'],
+  shots:[{t:'May–Aug 2024',src:'img/bakery.jpg',d:'May 1 – Aug 31, 2024',h:[[17,89,'27.77 per purchase.'],[57,89,'9,465 purchases.'],[74,89,'16.08x ROAS on 262.8K spend.'],[90,89,'4.23M revenue.']]}]},
+ {id:'cloth',name:'Clothing brand',sub:'Creative-led growth',ind:'Fashion',ch:['Meta'],goal:'Sales',rev:1188568.5,roas:10.78,cpr:152.77,period:'Three periods: May 2025, Sep 1–16 2025, Mar 2026',
+  k:[[1188568.5,'egp','Revenue, 3 periods'],[10.78,'x','ROAS, combined'],[152.77,'egp','Cost per purchase'],[504895,'egp','Best month (Mar 2026)']],
+  obj:'Increase sales volume and maximize return through better product positioning.',ch2:['Inconsistent product performance','Weak creative strategy','Slow-moving inventory'],
+  st:['Tested a wide range of creatives to find top performers','Built campaigns around a winner product (cash cow)','Introduced seasonal and time-based offers','Moved slow stock through bundles and offers'],
+  shots:[{t:'May 2025',src:'img/cloth-may25.jpg',d:'May 1–31, 2025',h:[[17,88,'11.11x ROAS.'],[51,88,'391K revenue.'],[71,88,'35.2K spend.']]},
+         {t:'Sep 2025',src:'img/cloth-sep25.jpg',d:'Sep 1–16, 2025',h:[[14,87,'28.8K spend in half a month.'],[69,87,'292.7K revenue.'],[92,87,'10.14x ROAS.']]},
+         {t:'Mar 2026',src:'img/cloth-mar26.jpg',d:'Mar 1–31, 2026',h:[[41,91,'46.3K spend.'],[73,91,'504.9K revenue in one month.'],[94,91,'10.92x ROAS.']]}]},
+ {id:'toys',name:'Niche toys & collectibles',sub:'High-end audience targeting',ind:'Toys',ch:['Meta','TikTok'],goal:'Sales',rev:1674341.90,roas:6.77,cpr:177.06,period:'Mar 1–31, 2026',
+  k:[[1674341.90,'egp','Revenue in one month'],[6.77,'x','ROAS'],[177.06,'egp','Cost per purchase'],[1397,'n','Purchases'],[247348.30,'egp','Ad spend']],
+  obj:'Drive high-value purchases for niche, premium products.',ch2:['Very specific target audience','Higher price point makes conversion harder','Messaging had to be precise'],
+  st:['Tested creatives tailored to different audience segments','Refined messaging to match the collector mindset and product value','Chose audience quality over volume','Optimized messaging per segment on Meta and TikTok'],
+  shots:[{t:'Mar 2026',src:'img/toys.jpg',d:'Mar 1–31, 2026 · Meta',h:[[40,92,'247.3K spend.'],[69,92,'1,397 purchases.'],[82,92,'6.77x ROAS on premium products.'],[92,92,'1.67M revenue.']]}]},
+ {id:'health',name:'Healthcare center',sub:'Lead generation',ind:'Healthcare',ch:['Google'],goal:'Leads',rev:null,roas:null,cpr:46.39,period:'Jun 1 – Oct 2, 2025',
+  k:[[46.39,'egp','Cost per lead'],[1640,'n','Leads (conversions)'],[34.7,'%','Click-to-lead rate'],[75900,'egp','Ad spend'],[70,'%','Lead-to-customer rate*']],
+  note:'*Lead-to-customer rate is from the clinic\'s own follow-up, not from Google Ads.',
+  obj:'Generate high-quality leads that turn into patients.',ch2:['High competition in healthcare ads','Need for qualified leads, not just volume'],
+  st:['Focused on high-intent search keywords','Optimized the landing experience for conversion','Built campaigns around lead quality, not just cost','Kept optimizing for conversion rate'],
+  shots:[{t:'Jun–Oct 2025',src:'img/health.jpg',d:'Jun 1 – Oct 2, 2025 · Google Ads',h:[[16,40,'4.73K clicks.'],[33,40,'1.64K leads: about 1 in 3 clicks became a lead.'],[50,40,'46.39 per lead.'],[66,40,'75.9K total spend.']]}]},
+ {id:'roas',name:'Clothing brand',sub:'ROAS turnaround',ind:'Fashion',ch:['Meta'],goal:'Sales',rev:409758,roas:8.37,cpr:139.90,period:'Account lifetime to Dec 29, 2025',
+  k:[[2,'x','ROAS before'],[8.37,'x','ROAS after'],[409758,'egp','Revenue'],[350,'n','Purchases'],[48964.27,'egp','Ad spend']],
+  obj:'Fix poor performance and scale profitably.',ch2:['Low ROAS, around 2x','Inefficient budget allocation','Weak campaign structure'],
+  st:['Rebuilt the campaign structure','Focused on high-performing creatives and products','Improved targeting and budget distribution','Scaled gradually based on performance data'],
+  shots:[{t:'Results',src:'img/roas.jpg',d:'Account to Dec 29, 2025',h:[[15,89,'48.96K spend.'],[57,89,'350 purchases.'],[74,89,'8.37x ROAS, up from about 2x.'],[90,89,'409.8K revenue.']]}]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* totals */
+const totRev=YOY[0].m[0][2]+YOY[0].m[0][3]+YOY[1].m[0][2]+YOY[1].m[0][3]+CASES.filter(c=>!c.yoy&&c.rev).reduce((a,c)=>a+c.rev,0);
+$('tot').innerHTML=[['EGP '+(totRev/1e6).toFixed(1)+'M','revenue in these screenshots'],['7','case studies'],['up to 16x','ROAS'],['4 years','Meta, Google, TikTok, Snap']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* YoY panel */
+let cur=0;
+$('yseg').innerHTML=YOY.map((y,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${esc(y.btn)}</button>`).join('');
+const chg=(a,b,dir)=>{const r=b/a;if(dir===-1)return['−'+Math.round((1-r)*100)+'%','cheaper',true];if(dir===0)return['×'+r.toFixed(1),'budget',false];return[r>=2?'×'+r.toFixed(1):'+'+Math.round((r-1)*100)+'%','growth',true]};
+function drawY(){
+  const y=YOY[cur];
+  $('yt').textContent=y.title;$('ys').textContent=y.sub;$('la').textContent=y.a;$('lbb').textContent=y.b;
+  $('bars').innerHTML=y.m.map(([l,s,a,b,u,dir])=>{const mx=Math.max(a,b),[c,cs,up]=chg(a,b,dir);
+    return `<div class="m"><div class="lab">${esc(l)}<small>${esc(s)}</small></div><div class="tr"><div class="bar a"><i data-w="${a/mx*80}"></i><em>${fmt(a,u)}</em></div><div class="bar b"><i data-w="${b/mx*80}"></i><em><b>${fmt(b,u)}</b></em></div></div><div class="chg ${up?'up':''}">${c}<small>${cs}</small></div></div>`}).join('');
+  $('ystory').innerHTML=`<div><h3>What happened</h3><p style="margin-top:8px">${esc(y.ctx)}</p><p style="margin-top:12px;font-weight:700">${esc(y.key)}</p></div><div><h3>What I did</h3><ul>${y.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><p style="margin-top:12px"><a href="#case-${y.id}" data-open="${y.id}">See the screenshots</a></p></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')));
+}
+$('yseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;document.querySelectorAll('#yseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawY()});
+drawY();
+
+/* filters */
+const F=[['All',()=>true],['Sales',c=>c.goal==='Sales'],['Leads',c=>c.goal==='Leads'],['Fashion',c=>c.ind==='Fashion'],['Food',c=>c.ind==='Food'],['Toys',c=>c.ind==='Toys'],['Healthcare',c=>c.ind==='Healthcare'],['Google Ads',c=>c.ch.includes('Google')],['TikTok',c=>c.ch.includes('TikTok')]];
+let fi=0,openId=null;
+$('filters').innerHTML=F.map(([l],i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${l}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fi=+b.dataset.i;document.querySelectorAll('#filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));drawT()});
+
+function kpisOf(c){
+  if(c.yoy){const y=YOY.find(v=>v.id===c.yoy);return y.m.map(([l,,a,b,u])=>[b,u,l+' ('+y.b+')',fmt(a,u)+' in '+y.a])}
+  return c.k.map(([v,u,l])=>[v,u,l]);
+}
+function detail(c){
+  const y=c.yoy&&YOY.find(v=>v.id===c.yoy);
+  const left=y?`<h4>Context</h4><p>${esc(y.ctx)}</p><h4>What I did</h4><ul>${y.did.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><h4>Result</h4><p>${esc(y.key)}</p>`
+   :`<h4>Objective</h4><p>${esc(c.obj)}</p><h4>Challenge</h4><ul>${c.ch2.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><h4>What I did</h4><ul>${c.st.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`;
+  const k=kpisOf(c);
+  return `<div class="kpis">${k.map(([v,u,l,was])=>`<div><b data-c="${v}" data-u="${u}">${fmt(v,u)}</b><span>${esc(l)}${was?'<br>vs '+esc(was):''}</span></div>`).join('')}</div>
+  ${c.note?`<p class="cap" style="margin:-8px 0 12px">${esc(c.note)}</p>`:''}
+  <div class="detg"><div>${c.period?`<p class="soft" style="font-size:14px">${esc(c.period)}</p>`:''}${left}</div>
+  <div class="shots" data-id="${c.id}"><div class="tabs">${c.shots.length>1?c.shots.map((s,i)=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${i===0}">${esc(s.t)}</button>`).join(''):''}</div><div class="sv"></div></div></div>`;
+}
+function drawShot(box,c,i){
+  const s=c.shots[i];
+  box.querySelector('.sv').innerHTML=`<div class="shot"><img src="${s.src}" alt="${esc(c.name)} results, ${esc(s.d)}" loading="lazy">${s.h.map(([x,y],j)=>`<button type="button" class="hs" style="left:${x}%;top:${y}%" data-j="${j}" aria-label="Note ${j+1}">${j+1}</button>`).join('')}</div>
+  <ul class="notes">${s.h.map(([,,t],j)=>`<li data-j="${j}"><b>${j+1}</b><span>${esc(t)}</span></li>`).join('')}</ul><p class="cap">${esc(s.d)} · click the screenshot to enlarge</p>`;
+}
+function countUp(root){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  root.querySelectorAll('[data-c]').forEach(el=>{const v=+el.dataset.c,u=el.dataset.u,t0=performance.now();
+    const step=t=>{const p=Math.min(1,(t-t0)/900),e=1-(1-p)**3;el.textContent=fmt(v*e,u);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+}
+function drawT(){
+  const list=CASES.filter(F[fi][1]);
+  $('tb').innerHTML=list.map(c=>{const o=c.id===openId;
+    return `<tr class="row" id="case-${c.id}" tabindex="0" aria-expanded="${o}" data-id="${c.id}"><td><b>${esc(c.name)}</b><span class="soft">${esc(c.sub)}</span><br>${c.yoy?'<span class="tag" style="background:var(--hi);color:#111">2025 vs 2026</span>':''}<span class="tag">${esc(c.ind)}</span><span class="tag">${esc(c.goal)}</span></td>
+    <td class="hide-s">${c.ch.map(esc).join(' + ')}</td><td class="n">${c.rev?fmt(c.rev,'egp'):'—'}</td><td class="n">${c.roas?c.roas.toFixed(2)+'x':'—'}</td><td class="n hide-s">${fmt(c.cpr,'egp')}${c.goal==='Leads'?' / lead':''}</td><td class="n open">${o?'Close −':'Open +'}</td></tr>`
+    +(o?`<tr class="det"><td colspan="6">${detail(c)}</td></tr>`:'')}).join('')||'<tr><td colspan="6">No case in this filter.</td></tr>';
+  const box=document.querySelector('.shots');
+  if(box){const c=CASES.find(v=>v.id===box.dataset.id);drawShot(box,c,0);countUp(box.closest('td'))}
+}
+function toggle(id,scroll){openId=openId===id?null:id;if(openId&&!CASES.filter(F[fi][1]).some(c=>c.id===openId)){fi=0;document.querySelectorAll('#filters .chip').forEach((x,i)=>x.setAttribute('aria-pressed',i===0))}drawT();if(scroll&&openId)$('case-'+openId).scrollIntoView({block:'start'})}
+$('tb').addEventListener('click',e=>{
+  const sb=e.target.closest('[data-s]');
+  if(sb){const box=sb.closest('.shots'),c=CASES.find(v=>v.id===box.dataset.id);box.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===sb));drawShot(box,c,+sb.dataset.s);return}
+  const hs=e.target.closest('.hs');
+  if(hs){const ul=hs.closest('.sv').querySelector('.notes');ul.querySelectorAll('li').forEach(li=>li.classList.toggle('on',li.dataset.j===hs.dataset.j));return}
+  const img=e.target.closest('.shot img');
+  if(img){$('lb').querySelector('img').src=img.src;$('lb').classList.add('on');return}
+  const r=e.target.closest('.row');if(r)toggle(r.dataset.id,false);
+});
+$('tb').addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(r.dataset.id,false);$('case-'+r.dataset.id).focus()}});
+$('lb').addEventListener('click',()=>$('lb').classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on')});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-open]');if(a){e.preventDefault();openId=null;toggle(a.dataset.open,true)}});
+const h=location.hash.replace('#case-','');
+if(CASES.some(c=>c.id===h))openId=h;
+drawT();
+}
+</script>
+</body>
+</html>
